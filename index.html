@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>泡泡堂 (Crazy Arcade) - 在线多人</title>
+    <link href="css/fontstyle.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="name-entry-container">
+    <div class="lobby-box">
+        <h1>欢迎来到泡泡堂</h1>
+        <p>请输入您的游戏昵称</p>
+        <div class="name-input-section">
+            <input type="text" id="player-name-input" placeholder="输入昵称..." maxlength="12">
+            <button id="submit-name-btn">进入大厅</button>
+        </div>
+    </div>
+</div>
+<div id="pre-game-wrapper" class="hidden">
+    <header class="game-title">
+        <h1>泡泡堂</h1>
+        <p>Crazy Arcade - Online</p>
+    </header>
+
+    <div id="lobby-container">
+        <div class="lobby-box">
+            <h1>游戏大厅</h1>
+            <div class="create-room-section">
+                <input type="text" id="room-name-input" placeholder="输入房间名称">
+                <button id="create-room-btn">创建房间</button>
+            </div>
+            <h2>可加入的房间</h2>
+            <ul id="room-list"></ul>
+        </div>
+    </div>
+
+    <div id="room-container" class="hidden">
+        <div class="room-box">
+            <h1 id="room-title">房间名称</h1>
+            <h2>玩家列表</h2>
+            <ul id="player-list"></ul>
+            <button id="start-game-btn" class="hidden">开始游戏</button>
+            <button id="leave-room-btn">离开房间</button>
+        </div>
+    </div>
+</div>
+<div class="main-layout hidden">
+    <div id="info-panel">
+        <h3>状态</h3>
+        <ul class="stats-list">
+            <li>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-12h2v4h-2zm0 6h2v2h-2z"/></svg>
+                <span>泡泡</span>
+                <span id="bomb-stat" class="stat-value">1</span>
+            </li>
+            <li>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25zm3.53 14.53l-1.06-1.06-1.47 1.47-1.47-1.47-1.06 1.06-1.47-1.47 1.47-1.47-1.47-1.47 1.06-1.06 1.47 1.47 1.47-1.47 1.06 1.06 1.47-1.47-1.47 1.47 1.47 1.47z"/></svg>
+                <span>威力</span>
+                <span id="power-stat" class="stat-value">1</span>
+            </li>
+            <li>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20.5 12c-1.38 0-2.5-1.12-2.5-2.5S19.12 7 20.5 7h-4.68C15.28 4.21 12.83 2 9.5 2 5.36 2 2 5.36 2 9.5v7c0 1.66 1.34 3 3 3h5.5c3.25 0 6-2.65 6-6h1.5c1.38 0 2.5-1.12 2.5-2.5S21.88 12 20.5 12zm-11 6H5c-.55 0-1-.45-1-1v-7c0-3.58 2.92-6.5 6.5-6.5s6.5 2.92 6.5 6.5h-7.5c-1.66 0-3 1.34-3 3s1.34 3 3 3z"/></svg>
+                <span>速度</span>
+                <span id="speed-stat" class="stat-value">1</span>
+            </li>
+        </ul>
+        <h3>控制</h3>
+        <div class="controls">
+            <div class="keys-layout-grid">
+                <span id="move-label">移动:</span>
+                <kbd id="key-up">↑</kbd>
+                <kbd id="key-left">←</kbd>
+                <kbd id="key-down">↓</kbd>
+                <kbd id="key-right">→</kbd>
+
+                <span id="place-label">放置:</span>
+                <kbd id="key-space">Space</kbd>
+            </div>
+        </div>
+    </div>
+    <div id="game-area">
+        <div id="game-container">
+            <canvas id="gameCanvas"></canvas>
+            <div id="game-over-screen" class="hidden">
+                <h2>You Died</h2>
+                <p>刷新页面返回大廳</p>
+            </div>
+        </div>
+    </div>
+</div>
+<footer class="hidden">
+    <p>由 索海钊 创建</p>
+</footer>
+<audio
+        id="background-music"
+        src="http://share.sunjiada.cn/data/music_13271927.mp3"
+        loop
+        preload="auto">
+</audio>
+<script src="/socket.io/socket.io.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>

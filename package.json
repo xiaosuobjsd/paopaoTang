@@ -1,0 +1,13 @@
+{
+  "name": "Crazy Arcade-online",
+  "version": "1.0.0",
+  "description": "A multiplayer Crazy Arcade game",
+  "main": "js/server.js",
+  "scripts": {
+    "start": "node js/server.js"
+  },
+  "dependencies": {
+    "express": "^4.17.1",
+    "socket.io": "^4.4.0"
+  }
+}
